@@ -1,0 +1,31 @@
+{
+  "name": "server-tiktok",
+  "version": "1.0.0",
+  "description": "A GUI to start and stop TikTok server.js",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "dependencies": {
+    "axios": "^1.11.0",
+    "tiktok-live-connector": "^2.0.7-beta1"
+  },
+  "devDependencies": {
+    "electron": "^37.3.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.server.tiktok",
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "files": [
+      "**/*"
+    ]
+  }
+}

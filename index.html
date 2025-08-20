@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TikTok Gift Trigger</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #1e1e1e; color: #fff; padding: 20px; }
+        input, button { margin-right: 10px; padding: 10px; border-radius: 5px; border: none; }
+        button { cursor: pointer; }
+        #start { background: #4CAF50; color: white; }
+        #stop { background: #f44336; color: white; }
+        #status { margin-top: 10px; font-weight: bold; }
+        #logs { background: #111; border: 1px solid #333; padding: 10px; height: 300px; overflow-y: auto; margin-top: 10px; white-space: pre-line; }
+        button:disabled { opacity: 0.6; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <h1>🎥 TikTok Gift Trigger</h1>
+
+    <label for="username">Username TikTok:</label>
+    <input type="text" id="username" placeholder="Masukkan username TikTok" />
+
+    <button id="start">Start Server</button>
+    <button id="stop">Stop Server</button>
+
+    <div id="status">Status: <span id="statusText">Stopped</span></div>
+    <div id="logs"></div>
+
+    <script>
+        const startBtn = document.getElementById("start");
+        const stopBtn = document.getElementById("stop");
+        const usernameInput = document.getElementById("username");
+
+        startBtn.addEventListener("click", () => {
+            const username = usernameInput.value.trim();
+console.log("Username yang dikirim ke backend:", username); // <-- debug
+window.api.startServer(username);
+            if (!username) {
+                alert("Harap masukkan username TikTok!");
+                return;
+            }
+
+            startBtn.disabled = true;
+            stopBtn.disabled = false;
+            usernameInput.disabled = true;
+
+            window.api.startServer(username);
+        });
+
+        stopBtn.addEventListener("click", () => {
+            stopBtn.disabled = true;
+            startBtn.disabled = false;
+            usernameInput.disabled = false;
+            window.api.stopServer();
+        });
+
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+
+        window.api.onLog((msg) => {
+            const logs = document.getElementById("logs");
+            logs.innerText += msg + "\n";
+            logs.scrollTop = logs.scrollHeight;
+        });
+
+        window.api.onStatusChange((status) => {
+            document.getElementById("statusText").innerText = status;
+            if(status === "Running") {
+                startBtn.disabled = true;
+                stopBtn.disabled = false;
+            } else if(status === "Stopped") {
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+            }
+        });
+    </script>
+</body>
+</html>
